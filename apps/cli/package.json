@@ -1,0 +1,25 @@
+{
+  "name": "mini-vercel",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "start": "bun src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "typescript": "^5.7.3"
+  },
+  "bin": {
+    "minivercel": "./dist/index.js",
+    "mini-vercel": "./dist/index.js"
+  },
+  "dependencies": {}
+}

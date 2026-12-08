@@ -1,0 +1,24 @@
+{
+  "name": "mini-vercel",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --env-file=.env --filter '*' dev",
+    "dev:dashboard": "bun run --env-file=.env --filter @mini/dashboard dev",
+    "dev:api": "bun run --env-file=.env --filter @mini/api dev",
+    "dev:worker": "bun run --env-file=.env --filter @mini/worker dev",
+    "dev:proxy": "bun run --env-file=.env --filter @mini/proxy dev",
+    "db:generate": "bun run --env-file=.env --filter @mini/db db:generate",
+    "db:migrate": "bun run --env-file=.env --filter @mini/db db:migrate",
+    "db:push": "bun run --env-file=.env --filter @mini/db db:push",
+    "typecheck": "bun run --filter '*' typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "bun-types": "^1.2.4",
+    "typescript": "^5.7.3"
+  }
+}
